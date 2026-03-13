@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body style="background: rgb(94, 122, 74);text-align: center;margin-top: 90px;" >
+    <b id="soat">00</b>:
+    <b id="daq">00</b>:
+    <b id="sonya">00</b>
+    <br>
+    <button id="start" onclick="boshlash()">▶️Start</button>
+    <button id="stop" onclick="tohtash()">⏹️Stop</button>
+
+    <script>
+        let soat = 0
+        let daq = 0
+        let sonya = 1
+        let sanovchi = null
+
+        function boshlash() {
+            if(sanovchi !== null){
+                return
+            }
+            sanovchi = setInterval(() => {
+                if (sonya < 60) {
+                    document.getElementById('sonya').innerHTML = format(sonya)
+                    sonya++
+                    if(sonya > 59){
+                        sonya = 0
+                        daq++
+                        document.getElementById('daq').innerHTML = format(daq)
+                    }
+                }
+                if(daq == 60){
+                    daq = 0
+                    document.getElementById('daq').innerHTML = format(daq)
+
+                    soat++
+                    document.getElementById('soat').innerHTML = format(soat)
+                }
+            }, 1000)
+        }
+
+        function tohtash (){
+            clearInterval(sanovchi)
+            sanovchi = null
+        }
+
+        function format(son) {
+            if (son < 10) {
+                return "0" + son
+            }
+            else {
+                return son
+            }
+        }
+    </script>
+</body>
+
+</html>
